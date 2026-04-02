@@ -7,7 +7,7 @@
  */
 
 import bcrypt from 'bcryptjs';
-import { DatabaseSync } from 'node:sqlite';
+import Database from 'better-sqlite3';
 import { readFileSync }  from 'fs';
 import { fileURLToPath } from 'url';
 import { dirname, join }  from 'path';
@@ -16,7 +16,7 @@ import 'dotenv/config';
 const __dirname = dirname(fileURLToPath(import.meta.url));
 const DB_PATH   = process.env.SQLITE_PATH || join(__dirname, '../../coink.db');
 
-const db = new DatabaseSync(DB_PATH);
+const db = new Database(DB_PATH);
 db.exec('PRAGMA journal_mode = WAL;');
 db.exec('PRAGMA foreign_keys = ON;');
 

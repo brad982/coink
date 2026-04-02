@@ -12,7 +12,7 @@
  *   expires_at > datetime('now')  →  epoch comparison (avoids ISO-string collation bug)
  */
 
-import { DatabaseSync } from 'node:sqlite';
+import Database        from 'better-sqlite3';
 import { readFileSync }  from 'fs';
 import { fileURLToPath } from 'url';
 import { dirname, join }  from 'path';
@@ -22,7 +22,7 @@ const __dirname = dirname(fileURLToPath(import.meta.url));
 const DB_PATH   = process.env.SQLITE_PATH || join(__dirname, '../../coink.db');
 
 // ── Open & configure ──────────────────────────────────────────────────────────
-const _db = new DatabaseSync(DB_PATH);
+const _db = new Database(DB_PATH);
 _db.exec('PRAGMA journal_mode = WAL;');
 _db.exec('PRAGMA foreign_keys = ON;');
 
